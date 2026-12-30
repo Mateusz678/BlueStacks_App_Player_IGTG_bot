@@ -42,6 +42,8 @@ def find_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1):
             # Czekamy i próbujemy ponownie.
             pass
 
+        time.sleep(0.2)
+
         
 
     log(f"Unable to find: {image_path}")
@@ -175,7 +177,7 @@ def click_button(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
             # Czekamy i próbujemy ponownie.
             pass
 
-        
+        time.sleep(0.2)
 
     log(f"Unable to find image: {image_path}")
 

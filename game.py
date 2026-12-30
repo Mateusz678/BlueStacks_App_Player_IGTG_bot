@@ -5,7 +5,8 @@ import io
 import requests
 import csv
 import re
-from config import SPREADSHEET_ID, WORKSHEET_GID, UPDATE_GAME_ICON, UPDATE_INFORMATION_BUTTON, UPDATE_MORE_OPTIONS_BUTTON, UPDATE_APPLICATION_DETAILS_BUTTON, UPDATE_UPDATE_BUTTON, UPDATE_PLAY_GAME_BUTTON
+from config import SPREADSHEET_ID, WORKSHEET_GID
+import config_to_images as image_config
 from vision import find_screenshot, find_coordinates, swipe, click_button
 from log_output import log
 
@@ -82,19 +83,19 @@ def update_game():
     log(f"Waiting 60 seconds for BlueStacks to be launched...")
     time.sleep(60)
 
-    if find_screenshot(UPDATE_GAME_ICON, waiting_time=1):
-        (x, y) = find_coordinates(UPDATE_GAME_ICON, waiting_time=1)
+    if find_screenshot(image_config.UPDATE_GAME_ICON, waiting_time=1):
+        (x, y) = find_coordinates(image_config.UPDATE_GAME_ICON, waiting_time=1)
         swipe(x, y, x, y, 2, 2)
-        if find_screenshot(UPDATE_INFORMATION_BUTTON, waiting_time=1):
-            click_button(UPDATE_INFORMATION_BUTTON, waiting_time=2)
-            if find_screenshot(UPDATE_MORE_OPTIONS_BUTTON, waiting_time=1):
-                click_button(UPDATE_MORE_OPTIONS_BUTTON, waiting_time=1)
-                if find_screenshot(UPDATE_APPLICATION_DETAILS_BUTTON, waiting_time=1):
-                    click_button(UPDATE_APPLICATION_DETAILS_BUTTON, waiting_time=3)
-                    if find_screenshot(UPDATE_UPDATE_BUTTON, waiting_time=1):
-                        click_button(UPDATE_UPDATE_BUTTON, waiting_time=180)
-                    if find_screenshot(UPDATE_PLAY_GAME_BUTTON, waiting_time=1):
-                        click_button(UPDATE_PLAY_GAME_BUTTON, waiting_time=15)
+        if find_screenshot(image_config.UPDATE_INFORMATION_BUTTON, waiting_time=1):
+            click_button(image_config.UPDATE_INFORMATION_BUTTON, waiting_time=2)
+            if find_screenshot(image_config.UPDATE_MORE_OPTIONS_BUTTON, waiting_time=1):
+                click_button(image_config.UPDATE_MORE_OPTIONS_BUTTON, waiting_time=1)
+                if find_screenshot(image_config.UPDATE_APPLICATION_DETAILS_BUTTON, waiting_time=1):
+                    click_button(image_config.UPDATE_APPLICATION_DETAILS_BUTTON, waiting_time=3)
+                    if find_screenshot(image_config.UPDATE_UPDATE_BUTTON, waiting_time=1):
+                        click_button(image_config.UPDATE_UPDATE_BUTTON, waiting_time=180)
+                    if find_screenshot(image_config.UPDATE_PLAY_GAME_BUTTON, waiting_time=1):
+                        click_button(image_config.UPDATE_PLAY_GAME_BUTTON, waiting_time=15)
 
 # =========================
 # close GTG app

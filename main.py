@@ -1,7 +1,9 @@
 import sys
 from datetime import datetime, timedelta
 import time
+from vision import get_bluestacks_geometry
 from config import *
+import config_to_images as image_config
 from log_output import log, Logger
 from game import update_game, start_game, read_sheet_dictionary
 from tasks.shops import manage_shops
@@ -65,6 +67,7 @@ if __name__ == "__main__":
 
     ParameterDictionaryBig_default = read_sheet_dictionary(BIG_DICT_AREA)
     ParameterDictionarySmall_default = read_sheet_dictionary(SAMLL_DICT_AREA)
+    WINDOW_HEIGHT = None
 
     while True:
 
@@ -73,6 +76,12 @@ if __name__ == "__main__":
         print("\n==============================")
         log(f"STARTING NEW CYCLE #{ITERATION}")
         print("==============================\n")
+
+        current_window_height = get_bluestacks_geometry()["height"]
+
+        if current_window_height != WINDOW_HEIGHT:
+            image_config.load_images()
+            WINDOW_HEIGHT = current_window_height
 
         ParameterDictionaryBig = read_sheet_dictionary(BIG_DICT_AREA)
         if ParameterDictionaryBig is None:
