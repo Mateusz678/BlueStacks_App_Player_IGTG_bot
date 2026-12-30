@@ -1,17 +1,7 @@
 - odbieranie free gems
-> daily - DONE - nie działa :(
+> daily - DONE
 > weekly
 > monthly
-- odbieranie nagród z codziennych misji
-> daily
-> weekly
-> achivements
-- jeśli jest omnipotent+ to kupuj kurwa!!!
-
 
 {'left': 0, 'top': 0, 'width': 879, 'height': 1031}
-
 - sklaowanie obrazów
-- lista obrazów nie w kodzie, ale w jakimś obiekcie, nawet w notatniku
-
-- boss raid w parametrach
