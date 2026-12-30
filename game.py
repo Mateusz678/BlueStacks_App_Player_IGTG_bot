@@ -9,6 +9,7 @@ from config import SPREADSHEET_ID, WORKSHEET_GID, UPDATE_GAME_ICON, UPDATE_INFOR
 from vision import find_screenshot, find_coordinates, swipe, click_button
 from log_output import log
 
+
 # =========================
 # start GTG app
 # =========================
