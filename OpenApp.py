@@ -30,7 +30,8 @@ class Logger:
 
 sys.stdout = Logger(LOG_FILE)
 BASE_DIR = Path(__file__).resolve().parent
-
+IMAGES_PATH = BASE_DIR / 'IMAGES'
+RESULTS_PATH = BASE_DIR / 'GDA_OPS_RESULTS'
 # =========================
 # CONNECT TO SPREDSEHET TO DONWLOAD VALUE
 # =========================
@@ -315,10 +316,10 @@ def update_game():
 
     subprocess.Popen([
         r"C:\Program Files\BlueStacks_nxt\HD-Player.exe",
-        " --instance Pie64"
+        " --instance", "Pie64"
     ])
 
-    log(f"Waiting 120 seconds for BlueStacks to be launched...")
+    log(f"Waiting 60 seconds for BlueStacks to be launched...")
     time.sleep(60)
 
     if find_screenshot(UPDATE_GAME_ICON, waiting_time=1):
@@ -711,14 +712,12 @@ def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting
                 height = window.height 
                 # ========================= # SCREENSHOT TYLKO BLUESTACKS # =========================
 
-                os.makedirs("GDA_OPS_RESULTS", exist_ok=True)
-
+                
                 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-                screenshot_path = os.path.join(
-                    r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\GDA_OPS_RESULTS",
-                    f"{directory}\\screenshot_{timestamp}.png"
-                )
+                directory_path = RESULTS_PATH / f"{directory}"
+                os.makedirs(directory_path, exist_ok=True)
+                screenshot_path = os.path.join(directory_path, f"screenshot_{timestamp}.png")
                 pyautogui.screenshot( screenshot_path, region=( left, top, width, height ) )
                 log(f"Screenshot saved: {screenshot_path}")
                 
@@ -1000,14 +999,16 @@ def main(nIteration=1, toRestart =0, InitialParameterDictionary={}):
             # ad same thig fot TiH
             # ...
 
-            # if find_screenshot(FINISHED_GDA_OP_SCHOOLSOUT_IMAGE, confidence=0.95, timeout=10):
-            #     # restart single OP
-            #     click_button(FINISHED_GDA_OP_SCHOOLSOUT_IMAGE, waiting_time=7, timeout=5)
-            #     # click_button_with_screenshot(PLAY_AGAIN_IMAGE, waiting_time=7, timeout=15, directory='GDA_OPS')
-            #     # click_button(BATTLE_IMAGE, waiting_time=7, timeout=10)
-            #     log(f"Operation rewards collected from Schools Out Op.")
-            #     click_button(GDA_BACK_IMAGE, waiting_time=3, timeout=10)
-            
+            if int(ParameterDictionary['GDA_OPS_MOD']) == 2 and find_screenshot(FINISHED_GDA_OP_SCHOOLSOUT_IMAGE, confidence=0.95, timeout=10):
+                # restart single OP
+                click_button(FINISHED_GDA_OP_SCHOOLSOUT_IMAGE, waiting_time=7, timeout=5)
+                click_button_with_screenshot(PLAY_AGAIN_WITH_TICKET_IMAGE, waiting_time=7, timeout=15, directory='GDA_OPS')
+                # click_button(BATTLE_IMAGE, waiting_time=7, timeout=10)
+                log(f"Operation rewards collected from Schools Out Op.")
+                click_button(BATTLE_IMAGE, waiting_time=3, timeout=10)
+                click_button(GDA_BACK_IMAGE, waiting_time=3, timeout=15)
+                toRestartInNextRun = 0
+                
             # if vGdaOp_WD_turned_on == 0 and find_screenshot(FINISHED_GDA_OP_WD_IMAGE, confidence=0.95, timeout=10):
             #     # restart single OP
             #     click_button(FINISHED_GDA_OP_WD_IMAGE, waiting_time=7, timeout=5)
@@ -1144,6 +1145,7 @@ def main(nIteration=1, toRestart =0, InitialParameterDictionary={}):
                 # restart operation
                 click_button(SINGLE_CLAIM_IMAGE, waiting_time=7, timeout=5)
                 click_button_with_screenshot(PLAY_AGAIN_IMAGE, confidence=0.6, waiting_time=7, directory='GDA_EVENTS')
+                click_button_with_screenshot(PLAY_AGAIN_WITH_TICKET_IMAGE, confidence=0.6, waiting_time=7, directory='GDA_EVENTS')
                 click_button_with_screenshot(GDA_EVENT_CLAIM_BUTTON_IMAGE, confidence=0.8, waiting_time=7, directory='GDA_EVENTS')
                 toRestartInNextRun = 0
                 if find_screenshot(GDA_EVENT_RANK_UP_TAB_IMAGE, timeout=15, confidence=0.95, waiting_time=1):
@@ -1468,8 +1470,6 @@ if 1==1:
     CLOSE_ADD_APPROVE_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\CLOSE_ADD_X_BUTTON_APPROVE.png"
     ADVERTISEMENT_LABEL_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\ADVERTISEMENT_CHECK.png"
     GDA_BACK_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\BACK_BUTTON.png"
-    SINGLE_CLAIM_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\SINGLE_CLAIM_BUTTON.png"
-    PLAY_AGAIN_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\PLAY_AGAIN_BUTTON.png"
     BATTLE_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\BATTLE_BUTTON.png"
     SHOP_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\SHOP_BUTTON.png"
     START_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\START_BUTTON.png"
@@ -1510,7 +1510,10 @@ if 1==1:
     GDA_EVENT_AUTOFILL_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\GDA_EVENT_AUTOFILL_BUTTON.png"
     GDA_EVENT_INACTIVE_BATTLE_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\GDA_EVENT_INACTIVE_BATTLE_BUTTON.png"
     GDA_EVENT_CLAIM_BUTTON_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\GDA_EVENT_CLAIM_BUTTON.png"
-
+    SINGLE_CLAIM_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\SINGLE_CLAIM_BUTTON.png"
+    PLAY_AGAIN_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\PLAY_AGAIN_BUTTON.png"
+    PLAY_AGAIN_WITH_TICKET_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\GDA_EVENT\PLAY_AGAIN_BUTTON_WITH_TICKET.png"
+            
     BOSS_RAID_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\BOSS_RAID\BOSS_RAID_BUTTON.png"
     BOSS_RAID_OTHER_USERS_REWARDS_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\BOSS_RAID\BOSS_RAID_OTHER_USERS_REWARDS_BUTTON.png"
     BOSS_RAID_BATTLE_FIRST_IMAGE = r"C:\Users\mateu\OneDrive\Pulpit\Resources\Python\InvincibleGTG_bot\IMAGES\BOSS_RAID\BOSS_RAID_BATTTLE_FIRST_BUTTON.png"
@@ -1605,7 +1608,7 @@ if __name__ == "__main__":
     # ParameterDictionaryBig_default = {'ACTIVE': 1,
     #                                   'WAITING_TIME': 8}
     ParameterDictionaryBig_default = read_sheet_dictionary("A5:B6")
-    ParameterDictionarySmall_default = read_sheet_dictionary("A7:B18")
+    ParameterDictionarySmall_default = read_sheet_dictionary("A7:B21")
     # print(ParameterDictionarySmall_default)
     # ParameterDictionarySmall =  {'RESTART_GAME_FREQUENCY': 15,
     #                             'COLLECT_CAMPING_REWARD_FREQUENCY': 20,
