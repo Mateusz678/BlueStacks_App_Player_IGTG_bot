@@ -17,6 +17,7 @@ def manage_shops(ParameterDictionary = {}, toRestartInNextRun=1):
             # New hero event
             if iEventToCheck == 1 and int(ParameterDictionary['NEW_HERE_EVENT_SHOP']) ==1 and find_screenshot(image_config.NEW_HERO_EVENT_BANNER_IMAGE, confidence=0.9, waiting_time=1):
                 
+                iEventToCheck = 0
                 toRestartInNextRun = 0
                 iStop3 = 0
                 while iStop3 < 6 and find_screenshot(image_config.NEW_HERO_EVENT_BIG_IMAGE, waiting_time=1):

@@ -77,7 +77,7 @@ def update_game():
 
     subprocess.Popen([
         r"C:\Program Files\BlueStacks_nxt\HD-Player.exe",
-        " --instance", "Pie64"
+        " --instance Pie64"
     ])
 
     log(f"Waiting 60 seconds for BlueStacks to be launched...")

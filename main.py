@@ -76,7 +76,7 @@ if __name__ == "__main__":
         print("\n==============================")
         log(f"STARTING NEW CYCLE #{ITERATION}")
         print("==============================\n")
-
+        start_game()
         current_window_height = get_bluestacks_geometry()["height"]
 
         if current_window_height != WINDOW_HEIGHT:

@@ -53,3 +53,5 @@ def manage_eraly_validation(ParameterDictionary={}, nIteration=1, toRestartInNex
         toRestartInNextRun = 0
         iStop += 1
         time.sleep(0.2)
+
+    return toRestartInNextRun
