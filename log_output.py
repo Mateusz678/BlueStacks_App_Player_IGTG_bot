@@ -1,5 +1,7 @@
 from datetime import datetime
 import sys
+import inspect
+import os
 
 class Logger:
     def __init__(self, filename):
@@ -20,4 +22,8 @@ class Logger:
 # =========================
 def log(message):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    print(timestamp, "|", message)
+
+    caller = inspect.stack()[1]
+    filename = os.path.basename(caller.filename)
+
+    print(timestamp, "|", filename[:-3].upper(), "|", message)

@@ -1,11 +1,9 @@
 import time
-
 from config import *
-from game import update_game, start_game, close_game, read_sheet_dictionary
-from vision import find_screenshot, find_coordinates, click_button, swipe, set_bluestacks_window, click_button_with_screenshot, get_screenshot_shapes, click_button_in_specific_area
+from vision import find_screenshot, click_button, click_button_with_screenshot, get_screenshot_shapes, click_button_in_specific_area
 from log_output import log
 
-def manage_shops(ParameterDictionary = {}):
+def manage_shops(ParameterDictionary = {}, toRestartInNextRun=1):
     iStop = 0
     iEventToCheck = 1
     iEquipmentToCheck = 1
@@ -86,3 +84,4 @@ def manage_shops(ParameterDictionary = {}):
                     time.sleep(0.2)
 
     log(f"Shops has been refreshed.")
+    return toRestartInNextRun

@@ -1,20 +1,9 @@
 import sys
-import os
 from datetime import datetime, timedelta
-import psutil
-import subprocess
 import time
-import pyautogui
-import pygetwindow as gw
-from pathlib import Path
-import csv
-import io
-import requests
-import re
 from config import *
 from log_output import log, Logger
-from game import update_game, start_game, close_game, read_sheet_dictionary
-from vision import find_screenshot, find_coordinates, click_button, swipe, set_bluestacks_window, click_button_with_screenshot, get_screenshot_shapes, click_button_in_specific_area
+from game import update_game, start_game, read_sheet_dictionary
 from tasks.shops import manage_shops
 from tasks.alliances import manage_alliances
 from tasks.gda_ops import manage_gda_ops
@@ -22,7 +11,6 @@ from tasks.gda_events import manage_gda_events
 from tasks.campaign import manage_campaign_page
 from tasks.early_validations import manage_eraly_validation
 sys.stdout = Logger(LOG_FILE)
-
 
 # =========================
 # GŁÓWNY PROGRAM
@@ -60,7 +48,7 @@ def main(nIteration=1, toRestart =0, InitialParameterDictionary={}):
  
     # resfresh shops
     # dodać obsługe tego tylko raz na X cykli
-    manage_shops(ParameterDictionary=ParameterDictionary)
+    toRestartInNextRun = manage_shops(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun)
     log(f"Done!")
 
     return toRestartInNextRun

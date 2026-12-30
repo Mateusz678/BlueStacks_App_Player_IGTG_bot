@@ -1,10 +1,11 @@
 from pathlib import Path
 
 # directories
-LOG_FILE = Path(__file__).resolve().parent / "bot_log.txt"
 BASE_DIR = Path(__file__).resolve().parent
+PARENT_DIR = Path(__file__).resolve().parents[1]
+LOG_FILE = PARENT_DIR / "bot_log.txt"
 IMAGES_PATH = BASE_DIR / 'IMAGES'
-RESULTS_PATH = BASE_DIR / 'GDA_OPS_RESULTS'
+RESULTS_PATH = PARENT_DIR / 'GDA_OPS_RESULTS'
 
 BLUESTACKS_PATH = r"C:\Program Files\BlueStacks_nxt\HD-Player.exe"
 MAIN_LOADING_SCREEN_IMAGE = str(IMAGES_PATH / "MAIN_LOADING_SCREEN.png")
