@@ -2,10 +2,11 @@ import sys
 from datetime import datetime, timedelta
 import time
 from vision import get_bluestacks_geometry
-from config import *
+from dictionaries import read_sheet_dictionary, BIG_DICT_AREA, SAMLL_DICT_AREA  
 import config_to_images as image_config
 from log_output import log, Logger
-from game import update_game, start_game, read_sheet_dictionary
+from game import update_game, start_game
+from config import LOG_FILE
 from tasks.shops import manage_shops
 from tasks.alliances import manage_alliances
 from tasks.gda_ops import manage_gda_ops
@@ -32,24 +33,30 @@ def main(nIteration=1, toRestart =0, InitialParameterDictionary={}):
     
     start_game()
 
+    log(f"Starting early validation and checks...")
     toRestartInNextRun = manage_eraly_validation(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun, nIteration=nIteration)
-         
+
+    log(f"Starting campaign page management...")
     toRestartInNextRun = manage_campaign_page(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun, nIteration=nIteration)
 
     if int(ParameterDictionary['GDA_OPS_RUN']) == 1:
+        log(f"Starting GDA ops management...")
         toRestartInNextRun = manage_gda_ops(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun)
 
     
     if int(ParameterDictionary['GDA_EVENT_RUN']) == 1:
+        log(f"Starting GDA events management...")
         toRestartInNextRun = manage_gda_events(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun)
         
-    
+    log(f"Starting alliance management...")
     manage_alliances(ParameterDictionary=ParameterDictionary, nIteration=nIteration)
         
     # dodać obsługe tego tylko raz na X cykli
  
     # resfresh shops
     # dodać obsługe tego tylko raz na X cykli
+    
+    log(f"Starting shop management...")
     toRestartInNextRun = manage_shops(ParameterDictionary=ParameterDictionary, toRestartInNextRun=toRestartInNextRun)
     log(f"Done!")
 
@@ -80,7 +87,8 @@ if __name__ == "__main__":
         current_window_height = get_bluestacks_geometry()["height"]
 
         if current_window_height != WINDOW_HEIGHT:
-            image_config.load_images()
+            # image_config.load_images()
+            image_config.load_images_dict()
             WINDOW_HEIGHT = current_window_height
 
         ParameterDictionaryBig = read_sheet_dictionary(BIG_DICT_AREA)

@@ -9,7 +9,7 @@ from config import RESULTS_PATH
 # =========================
 # check for image
 # =========================
-def find_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1):
+def find_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1, technical_logs=1):
     """
     Szuka podanego przycisku na ekranie.
 
@@ -45,12 +45,13 @@ def find_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1):
         time.sleep(0.2)
 
         
-
-    log(f"Unable to find: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to find: {image_path}")
+    
     time.sleep(waiting_time)
     return 0
 
-def find_multiple_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1):
+def find_multiple_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=1, technical_logs=1):
     """
     Szuka podanego przycisku na ekranie.
 
@@ -86,16 +87,16 @@ def find_multiple_screenshot(image_path, timeout=10, confidence=0.8, waiting_tim
             # Czekamy i próbujemy ponownie.
             pass
 
-        
 
-    log(f"Unable to find: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to find: {image_path}")
     time.sleep(waiting_time)
     return 0
 
 # =========================
 # POBIERANIE LOKALIZACJI DANEJ IKONY
 # =========================
-def get_screenshot_shapes(image_path, timeout=10, confidence=0.8, waiting_time=1):
+def get_screenshot_shapes(image_path, timeout=10, confidence=0.8, waiting_time=1, technical_logs=1):
     """
     Szuka podanego przycisku na ekranie.
 
@@ -130,14 +131,15 @@ def get_screenshot_shapes(image_path, timeout=10, confidence=0.8, waiting_time=1
 
         
 
-    log(f"Unable to find: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to find: {image_path}")
     time.sleep(waiting_time)
     return 0
 
 # =========================
 # KLIKANIE PRZYCISKU ZE SCREENA
 # =========================
-def click_button(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
+def click_button(image_path, timeout=10, confidence=0.8, waiting_time=0.5, technical_logs=1):
     """
     Szuka podanego przycisku na ekranie i klika jego środek.
 
@@ -166,7 +168,8 @@ def click_button(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
                 x, y = location
 
                 # print(f"Found image {image_path}: ({x}, {y})")
-                log(f"Clicking {image_path}... ")
+                if technical_logs == 1:
+                    log(f"Clicking {image_path}... ")
 
                 pyautogui.click(x, y)
                 time.sleep(waiting_time)
@@ -179,14 +182,15 @@ def click_button(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
 
         time.sleep(0.2)
 
-    log(f"Unable to find image: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to find image: {image_path}")
 
     return False
 
 # =========================
 # KLIKANIE PRZYCISKU ZE SCREENA W KONKRETNYM OBSZARZE
 # =========================
-def click_button_in_specific_area(image_path, timeout=10, confidence=0.8, waiting_time=0.5, area = (0, 0, 0, 0)):
+def click_button_in_specific_area(image_path, timeout=10, confidence=0.8, waiting_time=0.5, area = (0, 0, 0, 0), technical_logs=1):
     """
     Szuka podanego przycisku na ekranie i klika jego środek.
 
@@ -216,7 +220,8 @@ def click_button_in_specific_area(image_path, timeout=10, confidence=0.8, waitin
                 x, y = location
 
                 # print(f"Found image {image_path}: ({x}, {y})")
-                log(f"Clicking {image_path}... ")
+                if technical_logs == 1:
+                    log(f"Clicking {image_path}... ")
 
                 pyautogui.click(x, y)
                 time.sleep(waiting_time)
@@ -229,14 +234,14 @@ def click_button_in_specific_area(image_path, timeout=10, confidence=0.8, waitin
 
         
 
-    log(f"Unable to find image: {image_path}")
+    if technical_logs == 1:log(f"Unable to find image: {image_path}")
 
     return False
 
 # =========================
 # KLIKANIE I ROBIENIE BACKUPU - SCREENA
 # =========================
-def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=0.5, directory=''):
+def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting_time=0.5, directory='', technical_logs=1):
     """
     Szuka podanego przycisku na ekranie.
 
@@ -250,7 +255,7 @@ def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting
         False - nie znaleziono przycisku w określonym czasie
     """
 
-    log(f"Searching for image: {image_path}")
+    if technical_logs == 1:log(f"Searching for image: {image_path}")
 
     start_time = time.time()
 
@@ -270,7 +275,7 @@ def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting
                 windows = gw.getWindowsWithTitle("BlueStacks App Player") 
                 
                 if not windows: 
-                    log(f"Unable to find BlueStacks window.") 
+                    if technical_logs == 1:log(f"Unable to find BlueStacks window.") 
                     return False 
                 
                 window = windows[0] 
@@ -288,11 +293,13 @@ def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting
                 os.makedirs(directory_path, exist_ok=True)
                 screenshot_path = os.path.join(directory_path, f"screenshot_{timestamp}.png")
                 pyautogui.screenshot( screenshot_path, region=( left, top, width, height ) )
-                log(f"Screenshot saved: {screenshot_path}")
+                if technical_logs == 1:
+                    log(f"Screenshot saved: {screenshot_path}")
                 
                 time.sleep(2)
                 
-                log(f"Clicking {image_path}... ")
+                if technical_logs == 1:
+                    log(f"Clicking {image_path}... ")
                 pyautogui.click(x, y)
                 
 
@@ -305,22 +312,23 @@ def click_button_with_screenshot(image_path, timeout=10, confidence=0.8, waiting
 
         
 
-    log(f"Unable to found: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to found: {image_path}")
 
     return False
 
 # =========================
 # KLIKANIE
 # =========================
-def click(x, y, delay=1):
-    # log(f"Clicking: X={x}, Y={y}")
+def click(x, y, delay=1, technical_logs=1):
+    #if technical_logs == 1: log(f"Clicking: X={x}, Y={y}")
     pyautogui.click(x, y)
     time.sleep(delay)
 
 # =========================
 # SZUKANIE WSPÓŁRZĘDNYCH ZDJĘCIA
 # =========================
-def find_coordinates(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
+def find_coordinates(image_path, timeout=10, confidence=0.8, waiting_time=0.5, technical_logs=1):
     """
     Szuka podanego przycisku na ekranie.
 
@@ -332,7 +340,8 @@ def find_coordinates(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
         False - nie znaleziono przycisku w określonym czasie
     """
 
-    log(f"Searching for image: {image_path}")
+    if technical_logs == 1:
+        log(f"Searching for image: {image_path}")
 
     start_time = time.time()
 
@@ -352,7 +361,7 @@ def find_coordinates(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
                 windows = gw.getWindowsWithTitle("BlueStacks App Player") 
                 
                 if not windows: 
-                    log(f"Unable to find BlueStacks window.") 
+                    if technical_logs == 1:log(f"Unable to find BlueStacks window.") 
                     return False 
                 
                 window = windows[0] 
@@ -376,14 +385,15 @@ def find_coordinates(image_path, timeout=10, confidence=0.8, waiting_time=0.5):
 
         
 
-    log(f"Unable to found: {image_path}")
+    if technical_logs == 1:
+        log(f"Unable to found: {image_path}")
 
     return False
 
 # =========================
 # SWIPOWANIE
 # =========================
-def swipe(start_x, start_y, end_x, end_y, duration=0.5, waiting_time=5):
+def swipe(start_x, start_y, end_x, end_y, duration=0.5, waiting_time=5, technical_logs=1):
     """
     Symuluje przeciągnięcie palcem.
 
@@ -392,7 +402,8 @@ def swipe(start_x, start_y, end_x, end_y, duration=0.5, waiting_time=5):
     duration         - czas trwania gestu w sekundach
     """
 
-    log(f"Swipe: ({start_x}, {start_y}) -> "
+    if technical_logs == 1:
+        log(f"Swipe: ({start_x}, {start_y}) -> "
         f"({end_x}, {end_y})")
 
     pyautogui.moveTo(start_x, start_y, duration=0.1)
@@ -409,11 +420,12 @@ def swipe(start_x, start_y, end_x, end_y, duration=0.5, waiting_time=5):
 # =========================
 # ZNAJDŹ ROZMIAR OKNA
 # =========================
-def get_bluestacks_geometry():
+def get_bluestacks_geometry(technical_logs=1):
     windows = gw.getWindowsWithTitle("BlueStacks App Player")
 
     if not windows:
-        log(f"Nie znaleziono okna BlueStacks.")
+        if technical_logs == 1:
+            log(f"Nie znaleziono okna BlueStacks.")
         return None
 
     window = windows[0]
@@ -428,7 +440,7 @@ def get_bluestacks_geometry():
 # =========================
 # ZMIEŃ ROZDZIELCZOŚC OKNA
 # =========================
-def set_bluestacks_window(x=0, y=0, width=879, height=1032):
+def set_bluestacks_window(x=0, y=0, width=879, height=1032, technical_logs=1):
     """
     Ustawia pozycję i rozmiar okna BlueStacks.
 
@@ -440,7 +452,8 @@ def set_bluestacks_window(x=0, y=0, width=879, height=1032):
     windows = gw.getWindowsWithTitle("BlueStacks App Player")
 
     if not windows:
-        log(f"Nie znaleziono okna BlueStacks.")
+        if technical_logs == 1:
+            log(f"Nie znaleziono okna BlueStacks.")
         return False
 
     window = windows[0]

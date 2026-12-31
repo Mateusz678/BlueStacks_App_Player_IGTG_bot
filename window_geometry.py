@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image
 from log_output import log
 
-def scale_image(image_path, window_height, base_height=1031):
+def scale_image(image_path, window_height, base_height=1031, technical_logs=1):
     image = Image.open(image_path).convert("RGB")
     # print(image)
     scale = window_height / base_height
@@ -13,11 +13,13 @@ def scale_image(image_path, window_height, base_height=1031):
             round(image.height * scale)
         )
         # print(new_size)
-        log(f"Size of image: {image_path} will be by {scale}. New size: {new_size}")
+        if technical_logs == 1:
+            log(f"Size of image: {image_path} will be by {scale}. New size: {new_size}")
         image = image.resize(new_size, Image.Resampling.LANCZOS)
     else:
         image = image
-        log(f"Size of image: {image_path} does not need to be scaled. Size: {image.size}")
+        if technical_logs == 1:
+            log(f"Size of image: {image_path} does not need to be scaled. Size: {image.size}")
     
     return image
 
